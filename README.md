@@ -22,9 +22,12 @@ Rank 15 of 24 in the binning Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How Variance Guild works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot. ◆ step uses a method outside the reference library (figure 2).*
 
-Combines square-root tetranucleotide frequencies with log-transformed sample depths and estimates composition uncertainty from paired windows within contigs when enough window pairs are available.
-It seeds components from contigs, alternates assignments with robust centroid and dispersion updates, and tests component merges and splits.
-Within-contig window evidence and optional BAM mate links can join compatible components or resolve uncertain assignments.
+- Combine square-root tetranucleotide frequencies with log-transformed sample depths
+- Estimate composition uncertainty from paired contig windows when enough pairs are available
+- Seed components from contigs
+- Alternate assignments with robust centroid and dispersion updates
+- Test component merges and splits
+- Use within-contig windows and optional BAM mate links to join compatible components or resolve uncertain assignments
 
 ## Design compared with established tools
 

@@ -96,7 +96,7 @@
     {
       "id": "transform",
       "title": "Rescale composition",
-      "detail": "Use end-window scatter eigenvectors if ≥272 pairs and trace >5.",
+      "detail": "Use eigenvectors of the end-window scatter matrix if ≥272 pairs and trace >5.",
       "methods": [
         "composition_features/linear_transform/discriminant_projection"
       ],

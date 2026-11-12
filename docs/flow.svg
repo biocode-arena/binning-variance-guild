@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1701" viewBox="0 0 480 1701" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1716" viewBox="0 0 480 1716" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
 <title id="figure-title">How Variance Guild works</title>
 <desc id="figure-description">Variance Guild, binning: 12 stages of the default run, with code evidence.</desc>
-<rect x="0.5" y="0.5" width="479" height="1700" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<rect x="0.5" y="0.5" width="479" height="1715" fill="#ffffff" stroke="#d5dde1" rx="8"/>
 <text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">Variance Guild</text>
 <text x="16" y="49.32" font-size="12" fill="#56657a">binning · default run as benchmarked</text>
 <defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
-<rect x="8" y="754" width="464" height="125" fill="#edf2f3" rx="6" data-loop="0"/>
-<rect x="8" y="1012" width="464" height="125" fill="#edf2f3" rx="6" data-loop="1"/>
+<rect x="8" y="769" width="464" height="125" fill="#edf2f3" rx="6" data-loop="0"/>
+<rect x="8" y="1027" width="464" height="125" fill="#edf2f3" rx="6" data-loop="1"/>
 <path d="M240,297 V321" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,395 V419" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,508 V532" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,621 V645" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,734 V782" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,871 V903" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,992 V1040" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,1129 V1161" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,1250 V1274" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,1363 V1387" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,1476 V1500" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M240,1589 V1613" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,410 V434" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,523 V547" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,636 V660" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,749 V797" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,886 V918" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1007 V1055" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1144 V1176" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1265 V1289" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1378 V1402" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1491 V1515" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1604 V1628" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M137,112 H28 V208" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="contigs"/>
 <path d="M359,112 H28 V208" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="depth"/>
-<path d="M248,184 V198 H10 V1431.5 H16" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-late-input="bams"/>
-<rect x="34" y="760" width="128.467" height="16" fill="#edf2f3"/>
-<path d="M27,765 A6,6 0 1,0 28,770 M27,765 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
-<text x="36" y="771.96" font-size="11" fill="#56657a">Up to 10 merge rounds</text>
-<rect x="34" y="1018" width="160.499" height="16" fill="#edf2f3"/>
-<path d="M27,1023 A6,6 0 1,0 28,1028 M27,1023 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
-<text x="36" y="1029.96" font-size="11" fill="#56657a">Up to 2 split and refit rounds</text>
+<path d="M248,184 V198 H10 V1446.5 H16" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-late-input="bams"/>
+<rect x="34" y="775" width="128.467" height="16" fill="#edf2f3"/>
+<path d="M27,780 A6,6 0 1,0 28,785 M27,780 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
+<text x="36" y="786.96" font-size="11" fill="#56657a">Up to 10 merge rounds</text>
+<rect x="34" y="1033" width="160.499" height="16" fill="#edf2f3"/>
+<path d="M27,1038 A6,6 0 1,0 28,1043 M27,1038 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
+<text x="36" y="1044.96" font-size="11" fill="#56657a">Up to 2 split and refit rounds</text>
 <g data-stage="features">
 <rect x="16" y="208" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
 <text x="28" y="227.96" font-size="11" fill="#56657a" font-weight="600">Composition features</text>
@@ -36,85 +36,86 @@
 <text x="28" y="285.32" font-size="12" fill="#56657a">then take square-root frequencies.</text>
 </g>
 <g data-stage="transform">
-<rect x="16" y="321" width="448" height="74" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<rect x="16" y="321" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
 <rect x="28" y="333" width="8" height="8" transform="rotate(45 32 337)" fill="#D55E00"/>
 <text x="40" y="340.96" font-size="11" fill="#56657a" font-weight="600">Composition features · If ≥272 pairs</text>
 <text x="28" y="363.04" font-size="14" fill="#202c3a" font-weight="600">Rescale composition</text>
-<text x="28" y="383.32" font-size="12" fill="#56657a">Use end-window scatter eigenvectors if ≥272 pairs and trace &gt;5.</text>
+<text x="28" y="383.32" font-size="12" fill="#56657a">Use eigenvectors of the end-window scatter matrix if ≥272 pairs and</text>
+<text x="28" y="398.32" font-size="12" fill="#56657a">trace &gt;5.</text>
 </g>
 <g data-stage="noise">
-<rect x="16" y="419" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
-<rect x="28" y="431" width="8" height="8" transform="rotate(45 32 435)" fill="#D55E00"/>
-<text x="40" y="438.96" font-size="11" fill="#56657a" font-weight="600">Coverage features · Noise model</text>
-<text x="28" y="461.04" font-size="14" fill="#202c3a" font-weight="600">Model depth noise</text>
-<text x="28" y="481.32" font-size="12" fill="#56657a">Log(depth + 0.5); use length/100 depth samples; clip noise to</text>
-<text x="28" y="496.32" font-size="12" fill="#56657a">10⁻⁶–0.5.</text>
+<rect x="16" y="434" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="446" width="8" height="8" transform="rotate(45 32 450)" fill="#D55E00"/>
+<text x="40" y="453.96" font-size="11" fill="#56657a" font-weight="600">Coverage features · Noise model</text>
+<text x="28" y="476.04" font-size="14" fill="#202c3a" font-weight="600">Model depth noise</text>
+<text x="28" y="496.32" font-size="12" fill="#56657a">Log(depth + 0.5); use length/100 depth samples; clip noise to</text>
+<text x="28" y="511.32" font-size="12" fill="#56657a">10⁻⁶–0.5.</text>
 </g>
 <g data-stage="seed">
-<rect x="16" y="532" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
-<text x="28" y="551.96" font-size="11" fill="#56657a" font-weight="600">Clustering core</text>
-<text x="28" y="574.04" font-size="14" fill="#202c3a" font-weight="600">Seed clusters by length</text>
-<text x="28" y="594.32" font-size="12" fill="#56657a">Seed longest first at cost &lt;20; add poorly fitting contigs ≥2 kb; cap at</text>
-<text x="28" y="609.32" font-size="12" fill="#56657a">8,192 clusters.</text>
+<rect x="16" y="547" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="566.96" font-size="11" fill="#56657a" font-weight="600">Clustering core</text>
+<text x="28" y="589.04" font-size="14" fill="#202c3a" font-weight="600">Seed clusters by length</text>
+<text x="28" y="609.32" font-size="12" fill="#56657a">Seed longest first at cost &lt;20; add poorly fitting contigs ≥2 kb; cap at</text>
+<text x="28" y="624.32" font-size="12" fill="#56657a">8,192 clusters.</text>
 </g>
 <g data-stage="fit">
-<rect x="16" y="645" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
-<rect x="28" y="657" width="8" height="8" transform="rotate(45 32 661)" fill="#D55E00"/>
-<text x="40" y="664.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Distance</text>
-<text x="28" y="687.04" font-size="14" fill="#202c3a" font-weight="600">Fit and prune clusters</text>
-<text x="28" y="707.32" font-size="12" fill="#56657a">Alternate likelihood assignment and robust updates; prune small</text>
-<text x="28" y="722.32" font-size="12" fill="#56657a">clusters and refit, up to 6 rounds each.</text>
+<rect x="16" y="660" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="672" width="8" height="8" transform="rotate(45 32 676)" fill="#D55E00"/>
+<text x="40" y="679.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Distance</text>
+<text x="28" y="702.04" font-size="14" fill="#202c3a" font-weight="600">Fit and prune clusters</text>
+<text x="28" y="722.32" font-size="12" fill="#56657a">Alternate likelihood assignment and robust updates; prune small</text>
+<text x="28" y="737.32" font-size="12" fill="#56657a">clusters and refit, up to 6 rounds each.</text>
 </g>
 <g data-stage="merge">
-<rect x="16" y="782" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
-<rect x="28" y="794" width="8" height="8" transform="rotate(45 32 798)" fill="#D55E00"/>
-<text x="40" y="801.96" font-size="11" fill="#56657a" font-weight="600">Distance · Refinement</text>
-<text x="28" y="824.04" font-size="14" fill="#202c3a" font-weight="600">Merge compatible clusters</text>
-<text x="28" y="844.32" font-size="12" fill="#56657a">Threshold profile, shift and composition statistics; veto two modes,</text>
-<text x="28" y="859.32" font-size="12" fill="#56657a">pool variances, then refit and prune.</text>
+<rect x="16" y="797" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="809" width="8" height="8" transform="rotate(45 32 813)" fill="#D55E00"/>
+<text x="40" y="816.96" font-size="11" fill="#56657a" font-weight="600">Distance · Refinement</text>
+<text x="28" y="839.04" font-size="14" fill="#202c3a" font-weight="600">Merge compatible clusters</text>
+<text x="28" y="859.32" font-size="12" fill="#56657a">Threshold profile, shift and composition statistics; veto two modes,</text>
+<text x="28" y="874.32" font-size="12" fill="#56657a">pool variances, then refit and prune.</text>
 </g>
 <g data-stage="recalibrate">
-<rect x="16" y="903" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
-<text x="28" y="922.96" font-size="11" fill="#56657a" font-weight="600">If ≥2 samples</text>
-<text x="28" y="945.04" font-size="14" fill="#202c3a" font-weight="600">Recalibrate depth noise</text>
-<text x="28" y="965.32" font-size="12" fill="#56657a">Fit noise scale on isolated clusters; if changed, rescale by 0.5–2, refit</text>
-<text x="28" y="980.32" font-size="12" fill="#56657a">and merge up to 3 rounds.</text>
+<rect x="16" y="918" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="937.96" font-size="11" fill="#56657a" font-weight="600">If ≥2 samples</text>
+<text x="28" y="960.04" font-size="14" fill="#202c3a" font-weight="600">Recalibrate depth noise</text>
+<text x="28" y="980.32" font-size="12" fill="#56657a">Fit noise scale on isolated clusters; if changed, rescale by 0.5–2, refit</text>
+<text x="28" y="995.32" font-size="12" fill="#56657a">and merge up to 3 rounds.</text>
 </g>
 <g data-stage="split">
-<rect x="16" y="1040" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
-<rect x="28" y="1052" width="8" height="8" transform="rotate(45 32 1056)" fill="#D55E00"/>
-<text x="40" y="1059.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Refinement</text>
-<text x="28" y="1082.04" font-size="14" fill="#202c3a" font-weight="600">Split mixed clusters</text>
-<text x="28" y="1102.32" font-size="12" fill="#56657a">Test 1-D Gaussian mixtures of depth and composition with</text>
-<text x="28" y="1117.32" font-size="12" fill="#56657a">window-based noise; require daughters ≥150 kb.</text>
+<rect x="16" y="1055" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="1067" width="8" height="8" transform="rotate(45 32 1071)" fill="#D55E00"/>
+<text x="40" y="1074.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Refinement</text>
+<text x="28" y="1097.04" font-size="14" fill="#202c3a" font-weight="600">Split mixed clusters</text>
+<text x="28" y="1117.32" font-size="12" fill="#56657a">Test 1-D Gaussian mixtures of depth and composition with</text>
+<text x="28" y="1132.32" font-size="12" fill="#56657a">window-based noise; require daughters ≥150 kb.</text>
 </g>
 <g data-stage="copies">
-<rect x="16" y="1161" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
-<text x="28" y="1180.96" font-size="11" fill="#56657a" font-weight="600">Refinement</text>
-<text x="28" y="1203.04" font-size="14" fill="#202c3a" font-weight="600">Reassign copy-number groups</text>
-<text x="28" y="1223.32" font-size="12" fill="#56657a">Remove compatible small clusters near 2–6-fold depth; reassign with</text>
-<text x="28" y="1238.32" font-size="12" fill="#56657a">a broad shift variance of 0.7² at cost 9.</text>
+<rect x="16" y="1176" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1195.96" font-size="11" fill="#56657a" font-weight="600">Refinement</text>
+<text x="28" y="1218.04" font-size="14" fill="#202c3a" font-weight="600">Reassign copy-number groups</text>
+<text x="28" y="1238.32" font-size="12" fill="#56657a">Remove compatible small clusters near 2–6-fold depth; reassign with</text>
+<text x="28" y="1253.32" font-size="12" fill="#56657a">a broad shift variance of 0.7² at cost 9.</text>
 </g>
 <g data-stage="windows">
-<rect x="16" y="1274" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
-<text x="28" y="1293.96" font-size="11" fill="#56657a" font-weight="600">Refinement · If ≥20 window pairs</text>
-<text x="28" y="1316.04" font-size="14" fill="#202c3a" font-weight="600">Join end-window matches</text>
-<text x="28" y="1336.32" font-size="12" fill="#56657a">Assign end windows; join compatible bins with ≥4 cross-matches and</text>
-<text x="28" y="1351.32" font-size="12" fill="#56657a">≥20 % exposure, vetoing two modes.</text>
+<rect x="16" y="1289" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1308.96" font-size="11" fill="#56657a" font-weight="600">Refinement · If ≥20 window pairs</text>
+<text x="28" y="1331.04" font-size="14" fill="#202c3a" font-weight="600">Join end-window matches</text>
+<text x="28" y="1351.32" font-size="12" fill="#56657a">Assign end windows; join compatible bins with ≥4 cross-matches and</text>
+<text x="28" y="1366.32" font-size="12" fill="#56657a">≥20 % exposure, vetoing two modes.</text>
 </g>
 <g data-stage="links">
-<rect x="16" y="1387" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
-<text x="28" y="1406.96" font-size="11" fill="#56657a" font-weight="600">Auxiliary evidence · If BAMs and targets</text>
-<text x="28" y="1429.04" font-size="14" fill="#202c3a" font-weight="600">Join bins using mate links</text>
-<text x="28" y="1449.32" font-size="12" fill="#56657a">Read ≤2 indexed BAMs within 128 MiB; join compatible bins with</text>
-<text x="28" y="1464.32" font-size="12" fill="#56657a">support ≥12 across ≥2 contig pairs.</text>
+<rect x="16" y="1402" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1421.96" font-size="11" fill="#56657a" font-weight="600">Auxiliary evidence · If BAMs and targets</text>
+<text x="28" y="1444.04" font-size="14" fill="#202c3a" font-weight="600">Join bins using mate links</text>
+<text x="28" y="1464.32" font-size="12" fill="#56657a">Read ≤2 indexed BAMs within 128 MiB; join compatible bins with</text>
+<text x="28" y="1479.32" font-size="12" fill="#56657a">support ≥12 across ≥2 contig pairs.</text>
 </g>
 <g data-stage="vote">
-<rect x="16" y="1500" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
-<text x="28" y="1519.96" font-size="11" fill="#56657a" font-weight="600">Refinement · If mate links</text>
-<text x="28" y="1542.04" font-size="14" fill="#202c3a" font-weight="600">Move contigs by link vote</text>
-<text x="28" y="1562.32" font-size="12" fill="#56657a">Move uncertain contigs ≤10 kb with ≥80 % of link weight and support</text>
-<text x="28" y="1577.32" font-size="12" fill="#56657a">≥5, if depth and composition agree.</text>
+<rect x="16" y="1515" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1534.96" font-size="11" fill="#56657a" font-weight="600">Refinement · If mate links</text>
+<text x="28" y="1557.04" font-size="14" fill="#202c3a" font-weight="600">Move contigs by link vote</text>
+<text x="28" y="1577.32" font-size="12" fill="#56657a">Move uncertain contigs ≤10 kb with ≥80 % of link weight and support</text>
+<text x="28" y="1592.32" font-size="12" fill="#56657a">≥5, if depth and composition agree.</text>
 </g>
 <g data-input="contigs">
 <rect x="32" y="64" width="210" height="48" fill="#edf2f3" rx="6"/>
@@ -132,10 +133,10 @@
 <text x="248" y="173.96" font-size="11" fill="#56657a" text-anchor="middle">text</text>
 </g>
 <g>
-<rect x="16" y="1613" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
-<text x="240" y="1633.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Assignments</text>
-<text x="240" y="1650.96" font-size="11" fill="#56657a" text-anchor="middle">contig and bin TSV</text>
+<rect x="16" y="1628" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="240" y="1648.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Assignments</text>
+<text x="240" y="1665.96" font-size="11" fill="#56657a" text-anchor="middle">contig and bin TSV</text>
 </g>
-<rect x="16" y="1679" width="8" height="8" transform="rotate(45 20 1683)" fill="#D55E00"/>
-<text x="30" y="1686.96" font-size="11" fill="#56657a">step uses a method outside the reference library (figure 2)</text>
+<rect x="16" y="1694" width="8" height="8" transform="rotate(45 20 1698)" fill="#D55E00"/>
+<text x="30" y="1701.96" font-size="11" fill="#56657a">step uses a method outside the reference library (figure 2)</text>
 </svg>
