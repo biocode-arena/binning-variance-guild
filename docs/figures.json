@@ -1,0 +1,26 @@
+{
+  "flow_has_accent_key": true,
+  "flow_stage_count": 12,
+  "flow_stage_titles": [
+    "Encode contig composition",
+    "Rescale composition",
+    "Model depth noise",
+    "Seed clusters by length",
+    "Fit and prune clusters",
+    "Merge compatible clusters",
+    "Recalibrate depth noise",
+    "Split mixed clusters",
+    "Reassign copy-number groups",
+    "Join end-window matches",
+    "Join bins using mate links",
+    "Move contigs by link vote"
+  ],
+  "tool": "Variance Guild",
+  "category": "binning",
+  "ontology_task": "binning-v2",
+  "feed_date": "2026-11-11",
+  "ontology_row_count": 41,
+  "tool_method_count": 15,
+  "ontology_outside_count": 8,
+  "ontology_alt": "Variance Guild ranks 15 of 24 in binning (Combined 42.6, SOTA baseline 62.0). It uses 15 ontology methods; 8 are outside the reference library (7 textbook, 1 none recorded)."
+}

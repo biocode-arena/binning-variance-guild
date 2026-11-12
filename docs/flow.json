@@ -1,0 +1,887 @@
+{
+  "schema_version": "toolrepo-flow/1",
+  "tool": "Variance Guild",
+  "category": "binning",
+  "source": {
+    "files": [
+      "bamlinks.py",
+      "binner.py",
+      "build.sh",
+      "cluster.cpp",
+      "features.cpp",
+      "model.py",
+      "run.sh"
+    ]
+  },
+  "author": {
+    "model": "gpt-6-astra",
+    "date": "2026-11-11"
+  },
+  "inputs": [
+    {
+      "id": "contigs",
+      "label": "Contigs",
+      "format": "FASTA",
+      "read": true
+    },
+    {
+      "id": "depth",
+      "label": "Depth table",
+      "format": "mean, variance per sample",
+      "read": true
+    },
+    {
+      "id": "bams",
+      "label": "BAM manifest",
+      "format": "text",
+      "read": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "bins",
+      "label": "Assignments",
+      "format": "contig and bin TSV"
+    }
+  ],
+  "stages": [
+    {
+      "id": "features",
+      "title": "Encode contig composition",
+      "detail": "Read depth; count 136 canonical four-mers with 0.5 pseudocounts, then take square-root frequencies.",
+      "methods": [
+        "composition_features/kmer_profile/tetranucleotide"
+      ],
+      "condition": null,
+      "drops": null,
+      "reads": [
+        "contigs",
+        "depth"
+      ],
+      "evidence": [
+        {
+          "file": "features.cpp",
+          "lines": [
+            72,
+            72
+          ],
+          "snippet": "for(int j=0;j<dims;j++) p[j]=(p[j]+0.5)/z;"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            68,
+            68
+          ],
+          "snippet": "self.L=f32(L);self.Y=f32(np.sqrt(T));self.X=f32(np.log(C+.5));self.threads=threads"
+        },
+        {
+          "file": "binner.py",
+          "lines": [
+            29,
+            29
+          ],
+          "snippet": "with open(depth) as fh:"
+        },
+        {
+          "file": "binner.py",
+          "lines": [
+            65,
+            65
+          ],
+          "snippet": "names,lengths,tnf,cov,var,transform,pairs=read_inputs(fasta,depth,threads,tmp,with_transform=True)"
+        }
+      ]
+    },
+    {
+      "id": "transform",
+      "title": "Rescale composition",
+      "detail": "Use end-window scatter eigenvectors if ≥272 pairs and trace >5.",
+      "methods": [
+        "composition_features/linear_transform/discriminant_projection"
+      ],
+      "condition": "If ≥272 pairs",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "binner.py",
+          "lines": [
+            48,
+            48
+          ],
+          "snippet": "if count>=272 and np.trace(matrix)>5:"
+        },
+        {
+          "file": "binner.py",
+          "lines": [
+            51,
+            51
+          ],
+          "snippet": "weight=np.clip(np.sqrt(.25/(eig+.10)),.30,2.0)"
+        },
+        {
+          "file": "binner.py",
+          "lines": [
+            53,
+            53
+          ],
+          "snippet": "transform=((vec*weight[None,:])@vec.T).astype(np.float32)"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            72,
+            72
+          ],
+          "snippet": "for start in range(0,len(self.Y),8192):self.Y[start:start+8192]=self.Y[start:start+8192]@transform"
+        }
+      ]
+    },
+    {
+      "id": "noise",
+      "title": "Model depth noise",
+      "detail": "Log(depth + 0.5); use length/100 depth samples; clip noise to 10⁻⁶–0.5.",
+      "methods": [
+        "coverage_features/absolute_depth/log_mean",
+        "noise_model/depth_uncertainty/sampling_error_of_mean"
+      ],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            68,
+            68
+          ],
+          "snippet": "self.L=f32(L);self.Y=f32(np.sqrt(T));self.X=f32(np.log(C+.5));self.threads=threads"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            74,
+            74
+          ],
+          "snippet": "self.N=f32(np.clip(100*np.maximum(V,C)/(np.maximum(L[:,None],500)*(C+.5)**2),1e-6,.5))"
+        }
+      ]
+    },
+    {
+      "id": "seed",
+      "title": "Seed clusters by length",
+      "detail": "Seed longest first at cost <20; add poorly fitting contigs ≥2 kb; cap at 8,192 clusters.",
+      "methods": [
+        "clustering_core/centroid_clustering/leader_clustering"
+      ],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            91,
+            91
+          ],
+          "snippet": "cutoff=5000 if np.sum(self.L>=10000)>100 else 2500"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            94,
+            94
+          ],
+          "snippet": "cap=min(8192,self.n)"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            96,
+            96
+          ],
+          "snippet": "self.labels,cap,20.,self.threads,0)"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            102,
+            102
+          ],
+          "snippet": "novel=np.flatnonzero((self.L>=2000)&(self.L<cutoff)&(self.raw>35))"
+        },
+        {
+          "file": "cluster.cpp",
+          "lines": [
+            38,
+            38
+          ],
+          "snippet": "if(v<bs){bs=v;best=a;}"
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "Fit and prune clusters",
+      "detail": "Alternate likelihood assignment and robust updates; prune small clusters and refit, up to 6 rounds each.",
+      "methods": [
+        "noise_model/composition_uncertainty/length_dependent_variance",
+        "distance/noise_normalised_statistic/variance_weighted_sum"
+      ],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "cluster.cpp",
+          "lines": [
+            81,
+            81
+          ],
+          "snippet": "double q=vt[a]+noise_scale/std::max(500.0f,length[i]);"
+        },
+        {
+          "file": "cluster.cpp",
+          "lines": [
+            88,
+            88
+          ],
+          "snippet": "double base=covscore+compdim*std::log(q)+prior[a];"
+        },
+        {
+          "file": "cluster.cpp",
+          "lines": [
+            90,
+            90
+          ],
+          "snippet": "double td=compdim*sqdist(yi,cy+a*d,d)/q;"
+        },
+        {
+          "file": "cluster.cpp",
+          "lines": [
+            116,
+            116
+          ],
+          "snippet": "if(robust) w*=std::min(1.0,(s+compdim+12)/std::max(1.0f,raw[i]));"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            134,
+            134
+          ],
+          "snippet": "old=self.labels.copy();self.assign();self.update()"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            452,
+            452
+          ],
+          "snippet": "minmass=min(150000,max(50000,self.L.sum()*.001))"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            465,
+            465
+          ],
+          "snippet": "self.keep(mask);self.assign();self.update()"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            469,
+            469
+          ],
+          "snippet": "self.seed();self.fit(6)"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            470,
+            470
+          ],
+          "snippet": "self.prune();self.fit(6)"
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "title": "Merge compatible clusters",
+      "detail": "Threshold profile, shift and composition statistics; veto two modes, pool variances, then refit and prune.",
+      "methods": [
+        "distance/noise_normalised_statistic/thresholded_test_statistics",
+        "refinement/merge/statistical_merge_test"
+      ],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            151,
+            151
+          ],
+          "snippet": "distance=pd+ad+2*td"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            155,
+            155
+          ],
+          "snippet": "for j in np.flatnonzero(((pd<2)&(ad<2)&(td<1.2)&(distance<3))|satellite|abundance):"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            173,
+            173
+          ],
+          "snippet": "for a in np.argsort(-self.mass,kind='stable'):"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            190,
+            190
+          ],
+          "snippet": "if trial is not None and trial[0]>12 and trial[1]>2.4 and trial[3]>.08:"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            197,
+            197
+          ],
+          "snippet": "self.va[a]=np.sum(weight*(self.va[g]+common**2))"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            203,
+            203
+          ],
+          "snippet": "self.assign();self.update()"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            471,
+            471
+          ],
+          "snippet": "for _ in range(10):"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            471,
+            475
+          ],
+          "snippet": "merged=self.merge()"
+        }
+      ]
+    },
+    {
+      "id": "recalibrate",
+      "title": "Recalibrate depth noise",
+      "detail": "Fit noise scale on isolated clusters; if changed, rescale by 0.5–2, refit and merge up to 3 rounds.",
+      "methods": [],
+      "condition": "If ≥2 samples",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            266,
+            266
+          ],
+          "snippet": "if self.s<2:return False"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            287,
+            287
+          ],
+          "snippet": "beta=np.sum(weight*(noise-nx)*(observed-ny))/denominator"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            289,
+            289
+          ],
+          "snippet": "if len(estimates)<8 or sum(support)<500:return False"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            290,
+            290
+          ],
+          "snippet": "scale=float(np.clip(quantile(np.asarray(estimates),np.asarray(support),.5),.5,2.))"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            291,
+            291
+          ],
+          "snippet": "if abs(np.log(scale))<.18:return False"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            292,
+            292
+          ],
+          "snippet": "self.N*=scale;self.noise_mean*=scale"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            476,
+            476
+          ],
+          "snippet": "if self.calibrate_coverage():"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            478,
+            478
+          ],
+          "snippet": "for _ in range(3):"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "title": "Split mixed clusters",
+      "detail": "Test 1-D Gaussian mixtures of depth and composition with window-based noise; require daughters ≥150 kb.",
+      "methods": [
+        "noise_model/composition_uncertainty/within_contig_covariance",
+        "refinement/split/mixture_model_split"
+      ],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            79,
+            79
+          ],
+          "snippet": "if pairs is not None and len(pairs)>=100:"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            83,
+            83
+          ],
+          "snippet": "self.comp_cov=f32((difference.T@difference)/len(difference))"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            61,
+            61
+          ],
+          "snippet": "gain=2*(ll2-ll1)-3*np.log(w.sum())"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            229,
+            229
+          ],
+          "snippet": "if gain<16 or separation<2.5 or minor<.08:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            231,
+            231
+          ],
+          "snippet": "if min(self.L[ix[sub==0]].sum(),self.L[ix[sub==1]].sum())<150000:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            240,
+            240
+          ],
+          "snippet": "noise_constant=.5 if self.comp_cov is None else np.clip(direction@self.comp_cov@direction,.15,4.)"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            241,
+            241
+          ],
+          "snippet": "trial=two_modes(projection,noise_constant/np.maximum(self.L[ix],500),w)"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            244,
+            244
+          ],
+          "snippet": "if gain>24 and separation>3.5 and minor>.12:"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            482,
+            482
+          ],
+          "snippet": "for _ in range(2):"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            482,
+            484
+          ],
+          "snippet": "if not self.split():break"
+        }
+      ]
+    },
+    {
+      "id": "copies",
+      "title": "Reassign copy-number groups",
+      "detail": "Remove compatible small clusters near 2–6-fold depth; reassign with a broad shift variance of 0.7² at cost 9.",
+      "methods": [
+        "refinement/merge/rule_threshold_merge"
+      ],
+      "condition": null,
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            306,
+            306
+          ],
+          "snippet": "if factor<1.6 or factor>6.5:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            307,
+            307
+          ],
+          "snippet": "if abs(np.log(factor/round(factor)))>.12:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            312,
+            312
+          ],
+          "snippet": "if pd<1.5 and td<2.0:candidates.append((pd+td,a))"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            315,
+            315
+          ],
+          "snippet": "mask=np.ones(len(self.cx),dtype=bool);mask[list(removed)]=False;self.keep(mask)"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            486,
+            486
+          ],
+          "snippet": "self.assign(satellite=True)"
+        },
+        {
+          "file": "cluster.cpp",
+          "lines": [
+            85,
+            85
+          ],
+          "snippet": "double free_cd=covdist(xi,ni,cx+a*s,s,vp[a],.7*.7,free_det);"
+        },
+        {
+          "file": "cluster.cpp",
+          "lines": [
+            86,
+            86
+          ],
+          "snippet": "if(free_cd+free_det+9.0<covscore) {covscore=free_cd+free_det+9.0;cd=free_cd;}"
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Join end-window matches",
+      "detail": "Assign end windows; join compatible bins with ≥4 cross-matches and ≥20 % exposure, vetoing two modes.",
+      "methods": [
+        "refinement/merge/connectivity_merge"
+      ],
+      "condition": "If ≥20 window pairs",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            320,
+            320
+          ],
+          "snippet": "if self.pairs is None or len(self.pairs)<20:return"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            327,
+            327
+          ],
+          "snippet": "_lib.assign_clusters(n,self.s,self.d,k,length,x,noise,y,self.cx,self.cy,self.vp,self.va,self.vt,self.prior,"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            346,
+            346
+          ],
+          "snippet": "if sum(counts)<4:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            348,
+            348
+          ],
+          "snippet": "if max(fractions)<.20:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            351,
+            351
+          ],
+          "snippet": "if max(fractions)<.35 or mass[source]>.6*mass[target]:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            364,
+            364
+          ],
+          "snippet": "if trial is not None and trial[0]>12 and trial[1]>2.5 and trial[3]>.08:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            366,
+            366
+          ],
+          "snippet": "parent[rb]=ra;merged+=1"
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "title": "Join bins using mate links",
+      "detail": "Read ≤2 indexed BAMs within 128 MiB; join compatible bins with support ≥12 across ≥2 contig pairs.",
+      "methods": [
+        "auxiliary_evidence/read_pair_links/soft_link_evidence"
+      ],
+      "condition": "If BAMs and targets",
+      "drops": null,
+      "reads": [
+        "bams"
+      ],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            389,
+            389
+          ],
+          "snippet": "if not len(targets):return self.labels.copy()"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            393,
+            393
+          ],
+          "snippet": "links,cost=read_links(manifest,names,targets)"
+        },
+        {
+          "file": "bamlinks.py",
+          "lines": [
+            127,
+            127
+          ],
+          "snippet": "def read_links(manifest,names,targets,budget=128*1024*1024,max_samples=2):"
+        },
+        {
+          "file": "bamlinks.py",
+          "lines": [
+            131,
+            131
+          ],
+          "snippet": "with open(manifest) as f:"
+        },
+        {
+          "file": "bamlinks.py",
+          "lines": [
+            113,
+            113
+          ],
+          "snippet": "if mapq<20 or (flag&0xF0C) or not (flag&1):continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            412,
+            412
+          ],
+          "snippet": "if support<12 or edges<2:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            421,
+            421
+          ],
+          "snippet": "if pd>2.5 or ad>8 or td>15:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            428,
+            428
+          ],
+          "snippet": "if trial is not None and trial[0]>12 and trial[1]>2.5 and trial[3]>.08:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            432,
+            432
+          ],
+          "snippet": "parent[rb]=ra;merged+=1"
+        }
+      ]
+    },
+    {
+      "id": "vote",
+      "title": "Move contigs by link vote",
+      "detail": "Move uncertain contigs ≤10 kb with ≥80 % of link weight and support ≥5, if depth and composition agree.",
+      "methods": [
+        "refinement/recruitment/neighbour_vote"
+      ],
+      "condition": "If mate links",
+      "drops": null,
+      "reads": [],
+      "evidence": [
+        {
+          "file": "model.py",
+          "lines": [
+            437,
+            437
+          ],
+          "snippet": "if self.L[i]>10000 or (self.second[i]-self.score[i]>8 and self.raw[i]<35):continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            442,
+            442
+          ],
+          "snippet": "if a==result[i] or support<5 or support/sum(votes.values())<.8:continue"
+        },
+        {
+          "file": "model.py",
+          "lines": [
+            447,
+            447
+          ],
+          "snippet": "if pd<16 and td<12:result[i]=a;moved+=1"
+        },
+        {
+          "file": "binner.py",
+          "lines": [
+            69,
+            69
+          ],
+          "snippet": "with open(out,'w') as fh:"
+        },
+        {
+          "file": "binner.py",
+          "lines": [
+            71,
+            71
+          ],
+          "snippet": "if k>=0: fh.write(f'{name}\\tbin_{k+1:05d}\\n')"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    [
+      "features"
+    ],
+    [
+      "transform"
+    ],
+    [
+      "noise"
+    ],
+    [
+      "seed"
+    ],
+    [
+      "fit"
+    ],
+    [
+      "merge"
+    ],
+    [
+      "recalibrate"
+    ],
+    [
+      "split"
+    ],
+    [
+      "copies"
+    ],
+    [
+      "windows"
+    ],
+    [
+      "links"
+    ],
+    [
+      "vote"
+    ]
+  ],
+  "loops": [
+    {
+      "first_row": 5,
+      "last_row": 5,
+      "label": "Up to 10 merge rounds"
+    },
+    {
+      "first_row": 7,
+      "last_row": 7,
+      "label": "Up to 2 split and refit rounds"
+    }
+  ],
+  "bypass": []
+}
